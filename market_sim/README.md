@@ -75,10 +75,14 @@ market_sim/
 - Statistical arbitrage
 
 ### Blockchain Integration
-- Ethereum smart contract integration
-- Consensus mechanism simulation
-- Cross-chain trading strategies
-- DeFi protocol integration
+- **Byzantine Broadcast Protocol**: Dolev-Strong implementation for Byzantine fault tolerance
+- **Streamlet Blockchain**: Leader-based consensus with epoch rotation and finalization
+- **Transaction Management**: Cryptographic signing, validation, and pooling
+- **Consensus Nodes**: Validator and observer roles with Byzantine behavior simulation
+- **Network Simulation**: Synchronous/asynchronous message delivery models
+- **Visualization Tools**: Blockchain structure and consensus statistics visualization
+
+**See [blockchain/README.md](blockchain/README.md) for detailed documentation and examples.**
 
 ### Learning Environment
 - Interactive tutorials and scenarios
@@ -88,26 +92,46 @@ market_sim/
 
 ## Getting Started
 
+### Installation
+
 1. Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
-2. Run tests:
+2. For blockchain consensus testing:
+```bash
+pip install pytest
+```
+
+### Running the Project
+
+#### Blockchain Consensus Demo
+```bash
+# Run comprehensive consensus demonstration
+python demo_consensus.py
+
+# Run simple Byzantine Broadcast test
+python simple_test.py
+```
+
+#### Test Suite
 ```bash
 # Run all tests
 pytest
 
-# Run specific test categories
-pytest tests/unit/
-pytest tests/integration/
-pytest tests/performance/
+# Run blockchain consensus tests
+pytest tests/blockchain/ -v
+
+# Run integration tests
+pytest tests/integration/ -v
 
 # Run with coverage
 pytest --cov=market_sim
 
 # Run specific test file
-pytest tests/integration/test_market_making.py
+pytest tests/blockchain/test_byzantine_broadcast.py -v
+pytest tests/blockchain/test_streamlet.py -v
 ```
 
 ## License
